@@ -1,3 +1,22 @@
+<!-- vyshnia-logo -->
+<div align="center"><pre>
+           ,-.
+          /  ,'
+         /  /
+     .--'.-'
+    /  .  \
+   |  ' .  |
+    \     /
+     `---'
+ .-~~~~~~~~~~~~~~~~~-.
+( ~  ~  ~  ~  ~  ~  ~ )
+ `-.__.-~~-.__.-~~-.__.-'
+  | *  .  *  .  *  .  * |
+  |=====================|
+  | .  *  .  *  .  *  . |
+  |_____________________|
+</pre></div>
+
 # my-idea
 
 **A lightweight programming IDE · Легка IDE для програмування · Eine leichtgewichtige Programmier-IDE**
