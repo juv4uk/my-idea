@@ -114,4 +114,4 @@ Architecture notes and the platform roadmap live in [`docs/README.md`](docs/READ
 
 Повна політика для агентів, точні межі авторського внеску й змішані репозиторії: [LICENSING-POLICY.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md).
 
-Невідоме походження або право — `NOT_VERIFIED / BLOCKED / ASK-OWNER`; не копіюй, не коміть і не публікуй до рішення власника.
+Невідоме походження або право — `BLOCKED / ASK-OWNER`; не копіюй, не коміть і не публікуй до рішення власника.
