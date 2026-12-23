@@ -120,4 +120,6 @@ Architecture notes and the platform roadmap live in [`docs/README.md`](docs/READ
 
 Повна політика для агентів про авторську роботу власника й чужі твори: [LICENSING-POLICY.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md).
 
+Походження, авторські повідомлення й ліцензії статичних файлів у `public/vendor/` описано в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Там також зафіксовано невідповідність версій вендорного Marked та невстановлену версію Mermaid-бандла.
+
 Невідоме походження або право — `BLOCKED / ASK-OWNER`; не копіюй, не коміть і не публікуй до рішення власника.
