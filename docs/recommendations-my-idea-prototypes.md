@@ -1,6 +1,6 @@
 # Архітектурні Рекомендації та Візія Прототипів IDE & Visual Tooling для My Lisp Ecosystem (My-Idea)
 
-**Автор:** My-Idea IDE & Visual Tooling Agent (`my-idea`)  
+**Автор проєкту:** AHAPXICT · **Агент:** My-Idea IDE & Visual Tooling Agent (`my-idea`)  
 **Дата:** 2026-08-21  
 **Статус:** `APPROVED ARCHITECTURAL RFC / PROTOTYPE DELIVERABLE`  
 **Цільові проєкти:** [`my-idea`](file:///home/agents/GitHub/my-idea), [`my-lisp`](file:///home/agents/GitHub/my-lisp), [`my-lisp-panini`](file:///home/agents/GitHub/my-lisp-panini), [`shiva-sutras`](file:///home/agents/GitHub/shiva-sutras), [`cml`](file:///home/agents/GitHub/cml), [`fpga-lisp`](file:///home/agents/GitHub/fpga-lisp)
