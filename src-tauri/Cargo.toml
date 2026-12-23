@@ -2,7 +2,7 @@
 name = "my-idea"
 version = "0.13.9"
 description = "Lightweight programming IDE / Легка IDE для програмування / Leichtgewichtige Programmier-IDE"
-authors = ["juv4uk"]
+authors = ["AHAPXICT"]
 edition = "2021"
 license-file = "../LICENSE"
 
