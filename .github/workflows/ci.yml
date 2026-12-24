@@ -107,6 +107,12 @@ jobs:
           echo "MY_IDEA_CML_TEST_REVISION=${CML_REVISION}" >> "${GITHUB_ENV}"
       - name: Execute Rust witness tests · Виконати Rust тести-свідки · Rust-Zeugentests ausführen
         run: cargo test --manifest-path src-tauri/Cargo.toml --tests -- --skip pinned_real_cml_flows_through_production_build_and_run_with_exact_provenance
+      - name: Показати, що лежить у target при падінні
+        if: ${{ failure() }}
+        run: |
+          ls -la target/debug || true
+          find target/debug/sens -maxdepth 2 | head -40 || true
+
       - name: Expose real-CML provenance evidence · Показати provenance реального CML
         if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
