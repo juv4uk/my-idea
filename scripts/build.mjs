@@ -1,4 +1,4 @@
-import { mkdir, rm } from 'node:fs/promises';
+import { cp, mkdir, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 
 // Step 1: Compile the sens engine (formerly my-lisp) to WebAssembly for the
@@ -82,6 +82,15 @@ if (cljs.status !== 0) process.exit(cljs.status ?? 1);
 // fallback на read+write — GNU coreutils cp цього не має.
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
+// На Windows виконуваного `cp` немає (у cmd і PowerShell це не програма, а
+// аліас або нічого), тож spawnSync повертає error ENOENT і status null.
+// Тоді копіюємо засобами Node (cp з node:fs/promises): на нативному Windows
+// copyFile не має DrvFs-проблеми. Якщо ж `cp` є (Linux/macOS/DrvFs у WSL) і
+// завершився з помилкою, поведінка та сама — виходимо з його кодом.
 const copy = spawnSync('cp', ['-r', 'public/.', 'dist/'], { stdio: 'inherit' });
-if (copy.status !== 0) process.exit(copy.status ?? 1);
+if (copy.error && copy.error.code === 'ENOENT') {
+  await cp('public', 'dist', { recursive: true });
+} else if (copy.status !== 0) {
+  process.exit(copy.status ?? 1);
+}
 console.log('WASM + ClojureScript IDE written to dist/');
