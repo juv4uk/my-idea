@@ -33,6 +33,8 @@ jobs:
           submodules: recursive
       - name: Verify single sens pin channel · Перевірити єдиний канал pin sens · Einzelnen sens-Pin-Kanal prüfen
         run: python3 scripts/check-my-lisp-sync.py
+      - name: Кирилиця в .ps1 мусить мати BOM UTF-8 · Cyrillic in .ps1 needs a UTF-8 BOM
+        run: python3 scripts/ps1-encoding-guard.py
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.8
