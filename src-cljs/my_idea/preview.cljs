@@ -31,6 +31,18 @@
       (.then (fn [html]
                (set! (.-innerHTML element) (.sanitize dompurify-obj html))))))
 
+(defn- show-error!
+  "Показати текст помилки як текст, а не як розмітку.
+
+  Повідомлення mermaid цитує джерело діаграми, тож блок `mermaid` у документі
+  міг принести сюди HTML. textContent лишає його текстом."
+  [element message]
+  (let [pre (js/document.createElement "pre")]
+    (set! (.-className pre) "error")
+    (set! (.-textContent pre) (str message))
+    (set! (.-innerHTML element) "")
+    (.appendChild element pre)))
+
 (defn- render-mermaid! [mermaid-obj source element]
   (let [id "mermaid-preview-svg"]
     (-> (.render mermaid-obj id source)
@@ -39,7 +51,7 @@
         (.catch (fn [e]
                   (when-let [err-el (.getElementById js/document (str "d" id))]
                     (.remove err-el))
-                  (set! (.-innerHTML element) (str "<pre class='error'>" (.-message e) "</pre>")))))))
+                  (show-error! element (.-message e)))))))
 
 (defn render! [source mode element]
   (-> (load-modules!)
@@ -49,4 +61,4 @@
                  "mermaid" (render-mermaid! mermaid source element)
                  (set! (.-innerHTML element) ""))))
       (.catch (fn [e]
-                (set! (.-innerHTML element) (str "<pre class='error'>Failed to load preview modules: " (.-message e) "</pre>"))))))
+                (show-error! element (str "Failed to load preview modules: " (.-message e)))))))
